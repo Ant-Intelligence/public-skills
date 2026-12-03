@@ -40,11 +40,11 @@ npx -y skills remove vibe-eval -g      # 卸载(project-eval 同理)
   不再需要 Python。project-eval 仍是纯标准库 Python 脚本,需要 **Python 3.9+**:
   Ubuntu / macOS 用 `python3`;Windows 用 `py -3`(回退 `python`),路径加引号,
   并加 `-X utf8` 防中文乱码。
-- **数据源边界**:vibe-eval 1.1.8 起读八个助手命令行版的会话记录:Claude Code、
-  Kimi Code、Pi、DeepSeek harness(`dsh`)、CodeBuddy、Trae、Qoder、Codex。Trae 与
-  Codex 是试用。编辑器版的聊天记录读不了。Cursor / ZCode 里也能跑这个 skill,但它们
-  自己的会话记录不支持;本机没有这八家的记录时会如实列空、打不了分。project-eval
-  评本地项目目录,任意 agent 下语义一致。
+- **数据源边界**:vibe-eval 1.1.10 起读九个助手命令行版的会话记录:Claude Code、
+  Kimi Code、Pi、DeepSeek harness(`dsh`)、CodeBuddy、Trae、Trae 国内版、Qoder、
+  Codex。Trae、Trae 国内版与 Codex 是试用。编辑器版的聊天记录读不了。Cursor / ZCode
+  里也能跑这个 skill,但它们自己的会话记录不支持;本机没有这九家的记录时会如实列空、
+  打不了分。project-eval 评本地项目目录,任意 agent 下语义一致。
 - **数据交底(如实,不夸大)**:评分默认仅本地、零出网;上云是 opt-in——
   - project-eval 整包轨(`--upload`):上送最终报告与脱敏统计,密钥命中即拒传、
     零原文;链接只绑认领账号;
@@ -54,6 +54,19 @@ npx -y skills remove vibe-eval -g      # 卸载(project-eval 同理)
 - **skills CLI 的安装统计**:`npx skills add` 默认向 skills CLI 的作者发一次匿名
   安装统计(装了哪个仓、哪个 skill、哪些 agent)。这不是本仓的行为。不想发,
   先设 `DISABLE_TELEMETRY=1` 再装。
+
+## vibe-eval 1.1.10
+
+这一版修 Trae 的记录读错地方,并加了 Trae 国内版的读取器。客户反馈「主要用 Trae 国内版,报告却写 Codex」:Trae 命令行版的记录在 `~/.trae-cn/cli/sessions/` 下,旧版没读;旧读取器找的 `~/.cache/coco/` 里没有会话。评分规则仍是 14,量表版本仍是 2,1.1.9 和 1.1.10 的报告可以直接比较。但 Trae 的记录位置变了,同一台机器重评,数出的 Trae 会话数可能和以前不同。
+
+- **Trae 读取器改读命令行版记录。** 读 `TRAE_HOME`(缺省 `~/.trae`)下的 `cli/sessions/` 与 `cli/archived_sessions/`,不再读 `~/.cache/coco/`。工具名 `bash`、`read`、`write`、`edit` 这类小写名翻成通用名。
+- **新增 Trae 国内版读取器(试用)。** 读 `TRAE_CN_HOME`(缺省 `~/.trae-cn`)下同样位置的记录。报告的「记录来源」写「Trae 国内版」,不再混成 Codex。
+- **两家都标「试用」。** 格式按公开资料与 Codex 的源码推定,没有对着真实记录核对过。
+- **同一个文件只算一次。** 两个变量指到同一个目录(或 `~/.trae-cn` 指向 `~/.trae`)时,一份记录只算一家,不重复计会话。
+
+**判分稳不稳,这一版没有重测**(区分度未验证)。总分可以当趋势看,域分和档位不要直接拿来定级。
+
+更新:再跑一次 `npx -y github:Ant-Intelligence/public-skills`。已装的落点会先勾上,直接回车。
 
 ## vibe-eval 1.1.9
 
@@ -230,7 +243,7 @@ npx -y skills add Ant-Intelligence/public-skills --skill vibe-eval -g -a pi -a u
 
 本仓 tag(`vX.Y.Z`)与根目录 `manifest.json` 的 `release_version` 一致;
 `manifest.json` 记录每个文件的 SHA-256,可逐文件复核镜像内容。1.0.0 起两个
-skill 的版本号分开:vibe-eval 是 1.1.9,project-eval 仍是 0.4.4(本次未改动)。CI 每次推送在 Ubuntu 与 Windows 上自动做六 agent id 的安装冒烟
+skill 的版本号分开:vibe-eval 是 1.1.10,project-eval 仍是 0.4.4(本次未改动)。CI 每次推送在 Ubuntu 与 Windows 上自动做六 agent id 的安装冒烟
 (五家 + OpenCode)。
 
 ## 平台验证面(如实)

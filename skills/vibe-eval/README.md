@@ -77,7 +77,8 @@ npx -y skills add Ant-Intelligence/public-skills --skill vibe-eval -g -a pi -a u
 ## 更新、查看、卸载
 
 ```bash
-npx -y skills update vibe-eval -g   # 更新到仓里的最新版
+npx -y github:Ant-Intelligence/public-skills   # 更新到仓里的最新版(推荐的装法)
+npx -y skills update vibe-eval -g   # 用 skills 装的,用它更新
 npx -y skills list -g               # 看装了哪些
 npx -y skills remove vibe-eval -g   # 卸载
 ```
@@ -96,7 +97,7 @@ npx -y skills remove vibe-eval -g   # 卸载
 
 主流程四步:找到当前项目的全部会话 → 取证 → 判定 → 出报告。助手和项目都由引擎自己认,用户不用选。判定由助手在对话里完成,引擎不调模型。
 
-一个项目常有好几个会话。默认把这个项目在这家助手里的会话全部评,不是只评一个。
+一个项目常有好几个会话,也可能在几家助手里都开过。默认把这个项目在九家里的会话全部评,不是只评一个。没有对话内容的会话不算;续接旧会话时原样复制出来的会话,去掉重复记录后没有新的回复,也不算。
 
 报告写到 `./vibe-eval-reports/`,有 `.md` 与 `.html` 两份。HTML 带证据抽屉,能看到每个域的判分依据。
 
@@ -128,7 +129,7 @@ npx -y skills add ./public-skills --skill vibe-eval -g
 
 ## 数据源
 
-可以读八家助手的会话记录。默认把**当前项目在八家里的全部会话**合成一份一起评,用户不用选。
+可以读九家助手的会话记录。默认把**当前项目在九家里的全部会话**合成一份一起评,用户不用选。
 
 | 助手 | `--agent` 值 | 记录在哪 |
 |---|---|---|
@@ -137,13 +138,14 @@ npx -y skills add ./public-skills --skill vibe-eval -g
 | Pi | `pi` | `~/.pi/agent/sessions/`,环境变量 `PI_CODING_AGENT_DIR` 可改 |
 | DeepSeek harness | `dsh` | `~/.dsh/`,环境变量 `DSH_HOME` 可改 |
 | CodeBuddy | `codebuddy` | `~/.codebuddy/`,环境变量 `CODEBUDDY_CONFIG_DIR` 可改 |
-| Trae | `trae` | `~/.cache/coco/`(Linux),环境变量 `XDG_CACHE_HOME` 可改 |
+| Trae | `trae` | `~/.trae/cli/sessions/`,环境变量 `TRAE_HOME` 可改 |
+| Trae 国内版 | `trae-cn` | `~/.trae-cn/cli/sessions/`,环境变量 `TRAE_CN_HOME` 可改 |
 | Qoder | `qoder` | `~/.qoder/`、`~/.qoder-cn/` |
 | Codex | `codex` | `~/.codex/sessions/`,环境变量 `CODEX_HOME` 可改 |
 
 **一个会话算不算这个项目**:看会话开头记下的项目目录。它和给出的目录相同才算,不分大小写。在子目录里开的会话不算,名字相近的目录也不算。
 
-**只想评一家**:命令后面加 `--agent <id>`。不加就是八家一起评。给的是某家记录目录底下的文件或目录时,引擎按路径认出是哪家,只读那一家。
+**只想评一家**:命令后面加 `--agent <id>`。不加就是九家一起评。给的是某家记录目录底下的文件或目录时,引擎按路径认出是哪家,只读那一家。
 
 Claude Code 的多账号用逗号分隔。Windows 上 Claude Code 的记录在 `%USERPROFILE%\.claude\projects\`。WSL 读 Windows 侧用 `CLAUDE_CONFIG_DIR=/mnt/c/Users/<用户名>/.claude`。
 
@@ -153,7 +155,7 @@ Claude Code 的多账号用逗号分隔。Windows 上 Claude Code 的记录在 `
 node ~/.claude/skills/vibe-eval/bin/vibe-eval.js current
 ```
 
-它到八家的记录里找出当前项目的全部会话。输出像这样:
+它到九家的记录里找出当前项目的全部会话。输出像这样:
 
 ```
 项目 /home/alice/shop
@@ -163,12 +165,12 @@ node ~/.claude/skills/vibe-eval/bin/vibe-eval.js current
 下一步 evidence "/home/alice/shop"
 ```
 
-想评别的项目,跑 `coll-list`。它把八家的项目都列出来。同一个项目目录在几家都有记录时只列一行,写各家的会话数,下面写好了评它的命令。
+想评别的项目,跑 `coll-list`。它把九家的项目都列出来。同一个项目目录在几家都有记录时只列一行,写各家的会话数,下面写好了评它的命令。
 
 **两份报告要比分数,先看「记录来源」是否相同。** 只读一家的报告和读了几家的报告不能直接比。
 
-**Trae 与 Codex 的记录格式还没对着真实记录核对过。** Trae 的读取器按 TRAE CLI 程序里的字段名写;Codex 的读取器按 openai/codex 的源码写,本机没有 Codex 记录可核对。报告里这两家后面标「试用」,报告里也会写明这一点。拿到真实记录核对之前,别拿这两家的分数定级。
+**Trae、Trae 国内版与 Codex 的记录格式还没对着真实记录核对过。** 两个 Trae 的读取器按 TRAE CLI 程序里的字段名写,读的是命令行版的会话记录;编辑器版的聊天记录读不了。Codex 的读取器按 openai/codex 的源码写,本机没有 Codex 记录可核对。报告里这三家后面标「试用」,报告里也会写明这一点。拿到真实记录核对之前,别拿这两家的分数定级。
 
 **DeepSeek harness 的插件 `dsh-session-log-deepseek` 会把会话记录上传到 DeepSeek。** 那是 dsh 自己的行为,和本 skill 无关。本 skill 只读本地文件。
 
-版本 1.1.8 · 口径 14 · 量表 v2
+版本 1.1.10 · 口径 14 · 量表 v2

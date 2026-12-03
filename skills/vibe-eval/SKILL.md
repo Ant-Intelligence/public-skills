@@ -1,6 +1,6 @@
 ---
 name: vibe-eval
-description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 Claude Code、Kimi Code、Pi、DeepSeek harness、CodeBuddy、Trae、Qoder、Codex 八家的会话记录加项目文档(架构/spec/设计),按 L1–L4 四层 + 26 能力域打中文评分卡。主流程 = 引擎到八家助手的记录里找出当前项目的全部会话,合成一份 → 逐域判定 → 出报告。当用户说「评一下我这次 vibe coding / AI 使用水平」「给我的会话打分」「生成我的能力画像」或要求 vibe-eval 时使用。默认仅本地零出网,报告生成后询问是否上云换访问链接。只评这八家命令行版的记录,编辑器版的聊天记录读不了。
+description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 Claude Code、Kimi Code、Pi、DeepSeek harness、CodeBuddy、Trae、Trae 国内版、Qoder、Codex 九家的会话记录加项目文档(架构/spec/设计),按 L1–L4 四层 + 26 能力域打中文评分卡。主流程 = 引擎到九家助手的记录里找出当前项目的全部会话,合成一份 → 逐域判定 → 出报告。当用户说「评一下我这次 vibe coding / AI 使用水平」「给我的会话打分」「生成我的能力画像」或要求 vibe-eval 时使用。默认仅本地零出网,报告生成后询问是否上云换访问链接。只评这九家命令行版的记录,编辑器版的聊天记录读不了。
 ---
 
 # vibe-eval
@@ -11,7 +11,7 @@ description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 C
 
 - 需要 Node.js 18 或更高。命令一律写作 `node "<SKILL_DIR>/bin/vibe-eval.js"`。
 - 路径**一律加双引号**,防空格与中文用户名把参数拆开。
-- 可以读八家的会话记录:
+- 可以读九家的会话记录:
 
 | 助手 | `--agent` 值 | 记录在哪 |
 |---|---|---|
@@ -20,7 +20,8 @@ description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 C
 | Pi | `pi` | `~/.pi/agent/sessions/` |
 | DeepSeek harness | `dsh` | `~/.dsh/`(`DSH_HOME` 可改) |
 | CodeBuddy | `codebuddy` | `~/.codebuddy/` |
-| Trae | `trae` | `~/.cache/coco/`(`XDG_CACHE_HOME` 可改) |
+| Trae | `trae` | `~/.trae/cli/sessions/`(`TRAE_HOME` 可改) |
+| Trae 国内版 | `trae-cn` | `~/.trae-cn/cli/sessions/`(`TRAE_CN_HOME` 可改) |
 | Qoder | `qoder` | `~/.qoder/`、`~/.qoder-cn/` |
 | Codex | `codex` | `~/.codex/sessions/`(`CODEX_HOME` 可改) |
 
@@ -31,7 +32,7 @@ description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 C
 
 **来源助手** = 读谁的会话记录。引擎自己找,不用用户选,也不要问用户用哪个助手。
 
-默认把**当前项目在八家助手里的全部会话**合成一份一起评。一个项目常有好几个会话,有人还换着助手用,全看过才知道这人怎么干活。会话开头记录的项目目录和当前目录相同才算,不分大小写;在子目录里开的会话不算。
+默认把**当前项目在九家助手里的全部会话**合成一份一起评。一个项目常有好几个会话,有人还换着助手用,全看过才知道这人怎么干活。会话开头记录的项目目录和当前目录相同才算,不分大小写;在子目录里开的会话不算。
 
 1. 跑 `node "<SKILL_DIR>/bin/vibe-eval.js" current`。
 2. 把「项目」「会话 N 个」(带各家的会话数)「项目文档 M 份」几行告诉用户。
@@ -40,11 +41,11 @@ description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 C
    有「没算的会话」一行时,也念给用户:这些会话开头的目录不是这个项目目录(常见的是在子目录里开的),按规则不算。用户想评它们,用 `current "<那个目录>"` 另评一份。
 3. 不用等用户回话,直接用「下一步」那条命令走第 2 步。几家都有会话时,顺口说一句「几家一起评;只想评其中一家就告诉我」。
 4. 用户说只评某一家:第 2 步的命令加 `--agent <id>`(id 见上表)。
-5. **报 `E_SRC_NO_CURRENT`**:八家都找过了,这个项目没有记录。把输出里的「已扫描」一行念给用户;前面有 `[info] 没算的会话` 几行时,一起念,再走备选。不要问「你用哪个助手」。
+5. **报 `E_SRC_NO_CURRENT`**:九家都找过了,这个项目没有记录。把输出里的「已扫描」一行念给用户;前面有 `[info] 没算的会话` 几行时,一起念,再走备选。不要问「你用哪个助手」。
 
 **备选:用户要评别的项目。** 只有走到这一步才用。
 
-1. 跑 `node "<SKILL_DIR>/bin/vibe-eval.js" coll-list`。它把八家的项目都列出来。同一个项目目录在几家都有记录时,只列一行。
+1. 跑 `node "<SKILL_DIR>/bin/vibe-eval.js" coll-list`。它把九家的项目都列出来。同一个项目目录在几家都有记录时,只列一行。
 2. 把清单原样交给用户,等用户点名。绝不自己挑。
 3. 用户点名后,用那一项下面「评这个项目」的命令走第 2 步。
 
