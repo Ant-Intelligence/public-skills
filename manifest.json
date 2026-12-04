@@ -58,7 +58,7 @@
   },
   {
    "path": "skills/vibe-eval/README.md",
-   "sha256": "98a3c1134a765e5ffd59701af55c704526fc8c16705cdb1700a84973ffb272f7"
+   "sha256": "e622caea2c64bf8f223e95019d1b37ffb3b0f6ac034a150928534d553e7c6060"
   },
   {
    "path": "skills/vibe-eval/SKILL.md",
@@ -174,12 +174,12 @@
   },
   {
    "path": "skills/vibe-eval/bin/vibe-eval.js",
-   "sha256": "1083573414d6695928e20e3c527d069511672da729a891b2aff97ace6ee0c7d8"
+   "sha256": "4462d3435d96029dd2c72e64b9da070a9900da49c171f8aa25ea21334d52c8fa"
   },
   {
    "path": "skills/vibe-eval/manifest.json",
-   "sha256": "5c4ffa1430917dd408a12223198c60480e4125e42db94e8e29118f6366fa8cd3"
+   "sha256": "c375196bd7b3b08c061094a35ac3bad655ee7bbee6946140418a0de7dbd9b5d3"
   }
  ],
- "release_version": "1.1.10"
+ "release_version": "1.1.11"
 }
