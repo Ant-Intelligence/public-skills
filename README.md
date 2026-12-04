@@ -55,6 +55,16 @@ npx -y skills remove vibe-eval -g      # 卸载(project-eval 同理)
   安装统计(装了哪个仓、哪个 skill、哪些 agent)。这不是本仓的行为。不想发,
   先设 `DISABLE_TELEMETRY=1` 再装。
 
+## vibe-eval 1.1.12
+
+这一版不碰评分。评分规则仍是 14,量表版本仍是 2,1.1.11 和 1.1.12 的报告可以直接比较。改的是提示措辞,外加一个写死的数字。
+
+- **Trae 国内版编辑器版的提示改准。** 上一版写「编辑器版的聊天记录存在加密数据库里」。对着客户机器上打回来的真实文件核对过,这句不准确。真实情况是:编辑器的对话在 Trae 云端跑,本地只留任务摘要(每天按会话存一份)和日志。日志里有用户打的字,一字不少(这批最长一条 47,744 字);没有助手的回复,也没有工具的参数和执行结果。评人要看助手做了什么,这些没有就判不了,149 条检测项一条也过不了。
+- **`agents` 与 `current` 会说清原因。** 一个会话都找不到、或者别的助手有会话但 Trae 国内版是 0 个时,打出一行:本机装了 Trae 国内版编辑器、没装命令行版;编辑器版的对话在云端,本地只有摘要和日志,评不了;命令行版才把会话写进 `~/.trae-cn/cli/sessions`。
+- **`doctor` 的来源助手个数改为按实际数算。** 之前写死「8 个」,实际是九家。
+
+**没解决的部分**:编辑器版的对话仍然评不了。只用编辑器版的人,要改用命令行版再评。
+
 ## vibe-eval 1.1.11
 
 这一版修「来源认错」:Trae 命令行版写的会话,以前只要落在 `~/.codex` 下就算成 Codex。现在的会话格式与 Codex 相同,第 1 行写着发起方:Codex 写 `codex_cli_rs`,Trae 写 `trae_cli_cn`(国内版)或 `trae_cli_i18n`(海外版)。这一版读这个字段,发起方是 Trae 的会话改算 Trae 国内版或 Trae。评分规则仍是 14,量表版本仍是 2,1.1.10 和 1.1.11 的报告可以直接比较。但同一批记录重评,原先算成 Codex 的会话会改认成 Trae 国内版或 Trae,报告里的「记录来源」会变。
@@ -257,7 +267,7 @@ npx -y skills add Ant-Intelligence/public-skills --skill vibe-eval -g -a pi -a u
 
 本仓 tag(`vX.Y.Z`)与根目录 `manifest.json` 的 `release_version` 一致;
 `manifest.json` 记录每个文件的 SHA-256,可逐文件复核镜像内容。1.0.0 起两个
-skill 的版本号分开:vibe-eval 是 1.1.11,project-eval 仍是 0.4.4(本次未改动)。CI 每次推送在 Ubuntu 与 Windows 上自动做六 agent id 的安装冒烟
+skill 的版本号分开:vibe-eval 是 1.1.12,project-eval 仍是 0.4.4(本次未改动)。CI 每次推送在 Ubuntu 与 Windows 上自动做六 agent id 的安装冒烟
 (五家 + OpenCode)。
 
 ## 平台验证面(如实)

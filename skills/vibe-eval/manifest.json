@@ -1,6 +1,6 @@
 {
   "name": "vibe-eval",
-  "version": "1.1.11",
+  "version": "1.1.12",
   "rules_version": "14",
   "anchor_scale_version": "2",
   "summary_schema": "1",
@@ -8,13 +8,13 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "e622caea2c64bf8f223e95019d1b37ffb3b0f6ac034a150928534d553e7c6060",
-      "bytes": 9291
+      "sha256": "2c5106f4e81266550d286d8a8fc6dd126fe9c3f63f9989457881275f4b1e098a",
+      "bytes": 9534
     },
     {
       "path": "SKILL.md",
-      "sha256": "f7adf1db8fe24073f0c8fe3f0fc0ee615c6529ee78b6351db9ab737d6ad2f856",
-      "bytes": 8902
+      "sha256": "d6fe93c3f2565bc6cb80a089942427b4736a732609d958a4e4f121cd3388a048",
+      "bytes": 8940
     },
     {
       "path": "anchors/A1.json",
@@ -153,9 +153,9 @@
     },
     {
       "path": "bin/vibe-eval.js",
-      "sha256": "4462d3435d96029dd2c72e64b9da070a9900da49c171f8aa25ea21334d52c8fa",
-      "bytes": 307508
+      "sha256": "84e8ce313fb1f4d65471dc4d5617b11ade3de411e8d358028b64546687d79fbc",
+      "bytes": 307933
     }
   ],
-  "manifest_sha256": "669a9cc35b99fb64d341ec33e5be127185c9c5ba454002cde96d9db4fb369b4d"
+  "manifest_sha256": "d7a30263562eabe91ff4e15a4cb497cbfb838e5bce0284ea771351a0d0beacbe"
 }
