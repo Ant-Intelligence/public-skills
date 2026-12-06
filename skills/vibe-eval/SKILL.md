@@ -1,6 +1,6 @@
 ---
 name: vibe-eval
-description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 Claude Code、Kimi Code、Pi、DeepSeek harness、CodeBuddy、Trae、Trae 国内版、Qoder、Codex 九家的会话记录加项目文档(架构/spec/设计),按 L1–L4 四层 + 26 能力域打中文评分卡。主流程 = 引擎到九家助手的记录里找出当前项目的全部会话,合成一份 → 逐域判定 → 出报告。当用户说「评一下我这次 vibe coding / AI 使用水平」「给我的会话打分」「生成我的能力画像」或要求 vibe-eval 时使用。default 仅本地零出网,报告生成后询问是否上云换访问链接。只评这九家的会话记录;Trae 国内版编辑器版的记录在本地加密库里,要配密钥 TRAE_CN_DB_KEY 才能读,先跑 db-check 核对。
+description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 Claude Code、Kimi Code、Pi、DeepSeek harness、CodeBuddy、Trae、Trae 国内版、Qoder、Codex 九家的会话记录加项目文档(架构/spec/设计),按 L1–L4 四层 + 26 能力域打中文评分卡。主流程 = 引擎到九家助手的记录里找出当前项目的全部会话,合成一份 → 逐域判定 → 出报告。当用户说「评一下我这次 vibe coding / AI 使用水平」「给我的会话打分」「生成我的能力画像」或要求 vibe-eval 时使用。default 仅本地零出网,报告生成后询问是否上云换访问链接。只评这九家的会话记录;Trae 国内版编辑器版的记录在本地库里,加密时第一次提供一次密钥(命令 trae-cn-key),之后自动用存下的,先跑 db-check 核对。
 ---
 
 # vibe-eval
@@ -21,12 +21,26 @@ description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 C
 | DeepSeek harness | `dsh` | `~/.dsh/`(`DSH_HOME` 可改) |
 | CodeBuddy | `codebuddy` | `~/.codebuddy/` |
 | Trae | `trae` | `~/.trae/cli/sessions/`(`TRAE_HOME` 可改) |
-| Trae 国内版 | `trae-cn` | 命令行版 `~/.trae-cn/cli/sessions/`(`TRAE_CN_HOME` 可改);编辑器版 `%APPDATA%\Trae CN\ModularData\ai-agent\database.db`(`TRAE_CN_DB` 可改),加密,要 `TRAE_CN_DB_KEY` |
+| Trae 国内版 | `trae-cn` | 命令行版 `~/.trae-cn/cli/sessions/`(`TRAE_CN_HOME` 可改);编辑器版 `%APPDATA%\Trae CN\ModularData\ai-agent\database.db`(`TRAE_CN_DB` 可改),加密时第一次提供密钥,之后自动用存下的(见下文) |
 | Qoder | `qoder` | `~/.qoder/`、`~/.qoder-cn/` |
 | Codex | `codex` | `~/.codex/sessions/`(`CODEX_HOME` 可改) |
 
 - 记录目录通常在工作区外,agent 可能要求授权:放行读取即可,不要改评分口径。
 - 在别的助手里也能跑本 skill。skill 在哪个助手里跑,和读谁的记录,是两件事。
+
+## Trae 国内版编辑器:密钥只问一次
+
+编辑器版的会话在本地一个库里。库没加密就不用密钥,引擎也不会问。加密的库要一把密钥,给过一次就存在 skill 安装目录里,以后不问。
+
+1. 引擎输出里有「没有配置密钥」或「存的密钥打不开这个库,需要重新提供密钥」时,才要密钥。别的错误不要当成缺密钥。
+2. 先请用户自己在终端里跑一次,**密钥不要发到对话里**。Claude Code 里可以直接在输入框打 `!` 加这条命令:
+   ```
+   node "<SKILL_DIR>/bin/vibe-eval.js" trae-cn-key
+   ```
+   按提示输入密钥。引擎先用它试开库,开得开才存;存到哪里会打印出来,不打印密钥。
+3. 用户坚持把密钥交给你时,才用标准输入送进去:`printf '%s' '<密钥>' | node "<SKILL_DIR>/bin/vibe-eval.js" trae-cn-key --stdin`。先提醒一句:这样密钥会留在这段对话里。命令的输出原样转给用户,不要复述密钥。
+4. 存好以后重新跑第 1 步。还报读不了,就把引擎的原话告诉用户,不要自己编原因。
+5. 不要去找别的助手的会话充数,也不要去解密整库、导出明文副本、从进程里取密钥。
 
 ## 第 1 步 · 找到这个项目的全部会话
 

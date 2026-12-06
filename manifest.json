@@ -59,11 +59,11 @@
   },
   {
    "path": "skills/vibe-eval/README.md",
-   "sha256": "aad30f1c09c1a6cd26ac5d7d0c9924907b259d0cdce1b1bd035a2407a4bf0015"
+   "sha256": "53db8b6539dfb05da407d10e4ed9fbd2bf38e1adc84d3c6ad5750b1fdc4d86c1"
   },
   {
    "path": "skills/vibe-eval/SKILL.md",
-   "sha256": "2cd90613786cda8ca5ceaef02b966557904432470ae2d5e5ba9fdeb4380c2860"
+   "sha256": "5b9c618296aa3b4fc7c96b19485189e128ff8d34d6c144f82fef1b8ec5739a5c"
   },
   {
    "path": "skills/vibe-eval/anchors/A1.json",
@@ -175,11 +175,11 @@
   },
   {
    "path": "skills/vibe-eval/bin/vibe-eval.js",
-   "sha256": "b4fe340c0fb8987949eeac4cdd8da3ad3c3c5260ef54ba716e622df302a0c4e0"
+   "sha256": "dce3fefbb7be5c3c44dcf740b6c1369db883a2bd64dc36b75102b56a578745e2"
   },
   {
    "path": "skills/vibe-eval/manifest.json",
-   "sha256": "20ec458161642b3e4f1281383bb06eb5cd1c6083f343b46445fccff962840762"
+   "sha256": "282d23213c963bb6b54860a2ca3686a06fe2d7615fbbda62aa2db62236d35d6d"
   }
  ]
 }
