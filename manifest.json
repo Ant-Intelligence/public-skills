@@ -1,5 +1,5 @@
 {
- "release_version": "1.1.12",
+ "release_version": "1.1.13",
  "files": [
   {
    "path": "skills/project-eval/.project-eval-skill",
@@ -59,11 +59,11 @@
   },
   {
    "path": "skills/vibe-eval/README.md",
-   "sha256": "2c5106f4e81266550d286d8a8fc6dd126fe9c3f63f9989457881275f4b1e098a"
+   "sha256": "aad30f1c09c1a6cd26ac5d7d0c9924907b259d0cdce1b1bd035a2407a4bf0015"
   },
   {
    "path": "skills/vibe-eval/SKILL.md",
-   "sha256": "d6fe93c3f2565bc6cb80a089942427b4736a732609d958a4e4f121cd3388a048"
+   "sha256": "2cd90613786cda8ca5ceaef02b966557904432470ae2d5e5ba9fdeb4380c2860"
   },
   {
    "path": "skills/vibe-eval/anchors/A1.json",
@@ -175,11 +175,11 @@
   },
   {
    "path": "skills/vibe-eval/bin/vibe-eval.js",
-   "sha256": "84e8ce313fb1f4d65471dc4d5617b11ade3de411e8d358028b64546687d79fbc"
+   "sha256": "b4fe340c0fb8987949eeac4cdd8da3ad3c3c5260ef54ba716e622df302a0c4e0"
   },
   {
    "path": "skills/vibe-eval/manifest.json",
-   "sha256": "10f7f1c2af8678617833c5d4b8720be41da899275485b7e5361ae1b1566cea56"
+   "sha256": "20ec458161642b3e4f1281383bb06eb5cd1c6083f343b46445fccff962840762"
   }
  ]
 }

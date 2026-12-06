@@ -1,6 +1,6 @@
 ---
 name: vibe-eval
-description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 Claude Code、Kimi Code、Pi、DeepSeek harness、CodeBuddy、Trae、Trae 国内版、Qoder、Codex 九家的会话记录加项目文档(架构/spec/设计),按 L1–L4 四层 + 26 能力域打中文评分卡。主流程 = 引擎到九家助手的记录里找出当前项目的全部会话,合成一份 → 逐域判定 → 出报告。当用户说「评一下我这次 vibe coding / AI 使用水平」「给我的会话打分」「生成我的能力画像」或要求 vibe-eval 时使用。default 仅本地零出网,报告生成后询问是否上云换访问链接。只评这九家命令行版的记录;Trae 与 Trae 国内版的编辑器版本地只有任务摘要,评不了。
+description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 Claude Code、Kimi Code、Pi、DeepSeek harness、CodeBuddy、Trae、Trae 国内版、Qoder、Codex 九家的会话记录加项目文档(架构/spec/设计),按 L1–L4 四层 + 26 能力域打中文评分卡。主流程 = 引擎到九家助手的记录里找出当前项目的全部会话,合成一份 → 逐域判定 → 出报告。当用户说「评一下我这次 vibe coding / AI 使用水平」「给我的会话打分」「生成我的能力画像」或要求 vibe-eval 时使用。default 仅本地零出网,报告生成后询问是否上云换访问链接。只评这九家的会话记录;Trae 国内版编辑器版的记录在本地加密库里,要配密钥 TRAE_CN_DB_KEY 才能读,先跑 db-check 核对。
 ---
 
 # vibe-eval
@@ -21,7 +21,7 @@ description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 C
 | DeepSeek harness | `dsh` | `~/.dsh/`(`DSH_HOME` 可改) |
 | CodeBuddy | `codebuddy` | `~/.codebuddy/` |
 | Trae | `trae` | `~/.trae/cli/sessions/`(`TRAE_HOME` 可改) |
-| Trae 国内版 | `trae-cn` | `~/.trae-cn/cli/sessions/`(`TRAE_CN_HOME` 可改) |
+| Trae 国内版 | `trae-cn` | 命令行版 `~/.trae-cn/cli/sessions/`(`TRAE_CN_HOME` 可改);编辑器版 `%APPDATA%\Trae CN\ModularData\ai-agent\database.db`(`TRAE_CN_DB` 可改),加密,要 `TRAE_CN_DB_KEY` |
 | Qoder | `qoder` | `~/.qoder/`、`~/.qoder-cn/` |
 | Codex | `codex` | `~/.codex/sessions/`(`CODEX_HOME` 可改) |
 

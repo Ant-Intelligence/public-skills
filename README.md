@@ -42,7 +42,8 @@ npx -y skills remove vibe-eval -g      # 卸载(project-eval 同理)
   并加 `-X utf8` 防中文乱码。
 - **数据源边界**:vibe-eval 1.1.10 起读九个助手命令行版的会话记录:Claude Code、
   Kimi Code、Pi、DeepSeek harness(`dsh`)、CodeBuddy、Trae、Trae 国内版、Qoder、
-  Codex。Trae、Trae 国内版与 Codex 是试用。编辑器版的聊天记录读不了。Cursor / ZCode
+  Codex。Trae、Trae 国内版与 Codex 是试用。Trae 国内版编辑器(IDE)的会话在本地
+  一个加密库里,配了密钥才能读;其余各家的编辑器版聊天记录仍读不了。Cursor / ZCode
   里也能跑这个 skill,但它们自己的会话记录不支持;本机没有这九家的记录时会如实列空、
   打不了分。project-eval 评本地项目目录,任意 agent 下语义一致。
 - **数据交底(如实,不夸大)**:评分默认仅本地、零出网;上云是 opt-in——
@@ -54,6 +55,17 @@ npx -y skills remove vibe-eval -g      # 卸载(project-eval 同理)
 - **skills CLI 的安装统计**:`npx skills add` 默认向 skills CLI 的作者发一次匿名
   安装统计(装了哪个仓、哪个 skill、哪些 agent)。这不是本仓的行为。不想发,
   先设 `DISABLE_TELEMETRY=1` 再装。
+
+## vibe-eval 1.1.13
+
+这一版改了 Trae 国内版编辑器(IDE)版的处理。**1.1.12 说「编辑器版的对话全在云端、本地读不了」,这个结论错了。** 本地有一个加密的会话库,配好密钥就能只读地打开它。评分规则仍是 14,量表版本仍是 2,1.1.12 和 1.1.13 的报告可以直接比较。
+
+- **会话在本地加密库里。** 路径是 `%APPDATA%\Trae CN\ModularData\ai-agent\database.db`,可以用环境变量 `TRAE_CN_DB` 指到别处。库用 SQLCipher 加密,读取器用密钥以只读方式打开原库,不导出、不生成明文副本、不去进程里提取密钥。
+- **密钥从环境变量读。** 写进 `TRAE_CN_DB_KEY`;或者写进一个文件,把文件路径写进 `TRAE_CN_DB_KEY_FILE`。
+- **新命令 `db-check`。** 它只读、不评分、不打印正文和密钥,只报:库能不能打开、表名、给出的项目在不在库里、目标会话的用户/助手消息条数。没有密钥、密钥不对、库打不开,都说「检测到本地库,但未能读取」,不会说成「没有会话」。
+- **读不了一律说「未能读取」。** 评分流程同样如此,不会为 Trae 国内版去找别家的会话顶上。
+
+**没解决的部分**:这条路径只在合成库上验证过,还没对着真实机器的库核对过。先用 `db-check` 核对,不通过就先用命令行版评。
 
 ## vibe-eval 1.1.12
 
@@ -267,7 +279,7 @@ npx -y skills add Ant-Intelligence/public-skills --skill vibe-eval -g -a pi -a u
 
 本仓 tag(`vX.Y.Z`)与根目录 `manifest.json` 的 `release_version` 一致;
 `manifest.json` 记录每个文件的 SHA-256,可逐文件复核镜像内容。1.0.0 起两个
-skill 的版本号分开:vibe-eval 是 1.1.12,project-eval 仍是 0.4.4(本次未改动)。CI 每次推送在 Ubuntu 与 Windows 上自动做六 agent id 的安装冒烟
+skill 的版本号分开:vibe-eval 是 1.1.13,project-eval 仍是 0.4.4(本次未改动)。CI 每次推送在 Ubuntu 与 Windows 上自动做六 agent id 的安装冒烟
 (五家 + OpenCode)。
 
 ## 平台验证面(如实)
