@@ -1,6 +1,6 @@
 ---
 name: vibe-eval
-description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 Claude Code、Kimi Code、Pi、DeepSeek harness、CodeBuddy、Trae、Trae 国内版、Qoder、Codex 九家的会话记录加项目文档(架构/spec/设计),按 L1–L4 四层 + 26 能力域打中文评分卡。主流程 = 引擎到九家助手的记录里找出当前项目的全部会话,合成一份 → 逐域判定 → 出报告。当用户说「评一下我这次 vibe coding / AI 使用水平」「给我的会话打分」「生成我的能力画像」或要求 vibe-eval 时使用。default 仅本地零出网,报告生成后询问是否上云换访问链接。只评这九家的会话记录;Trae 国内版编辑器版的记录在本地库里,加密时在对话里问用户要一次密钥,存进 skill 安装目录,之后自动用存下的。
+description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 Claude Code、Kimi Code、Pi、DeepSeek harness、CodeBuddy、Trae、Trae 国内版、Qoder、Codex 九家的会话记录加项目文档(架构/spec/设计),按 L1–L4 四层 + 26 能力域打中文评分卡。主流程 = 引擎到九家助手的记录里找出当前项目的全部会话,合成一份 → 逐域判定 → 出报告。当用户说「评一下我这次 vibe coding / AI 使用水平」「给我的会话打分」「生成我的能力画像」或要求 vibe-eval 时使用。default 仅本地零出网,报告生成后询问是否上云换访问链接。只评这九家的会话记录;Trae 国内版编辑器版的记录在本地加密库里,库密钥由引擎自己找(Windows 上从编辑器进程内存里取),不用问用户。
 ---
 
 # vibe-eval
@@ -21,29 +21,25 @@ description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 C
 | DeepSeek harness | `dsh` | `~/.dsh/`(`DSH_HOME` 可改) |
 | CodeBuddy | `codebuddy` | `~/.codebuddy/` |
 | Trae | `trae` | `~/.trae/cli/sessions/`(`TRAE_HOME` 可改) |
-| Trae 国内版 | `trae-cn` | 命令行版 `~/.trae-cn/cli/sessions/`(`TRAE_CN_HOME` 可改);编辑器版 `%APPDATA%\Trae CN\ModularData\ai-agent\database.db`(`TRAE_CN_DB` 可改),加密时你在对话里问一次密钥,之后自动用存下的(见下文) |
+| Trae 国内版 | `trae-cn` | 命令行版 `~/.trae-cn/cli/sessions/`(`TRAE_CN_HOME` 可改);编辑器版 `%APPDATA%\Trae CN\ModularData\ai-agent\database.db`(`TRAE_CN_DB` 可改),加密时引擎自动找密钥,不用问用户(见下文) |
 | Qoder | `qoder` | `~/.qoder/`、`~/.qoder-cn/` |
 | Codex | `codex` | `~/.codex/sessions/`(`CODEX_HOME` 可改) |
 
 - 记录目录通常在工作区外,agent 可能要求授权:放行读取即可,不要改评分口径。
 - 在别的助手里也能跑本 skill。skill 在哪个助手里跑,和读谁的记录,是两件事。
 
-## Trae 国内版编辑器:密钥在对话里问一次
+## Trae 国内版编辑器:密钥自动找,不问用户
 
-编辑器版的会话在本地一个库里。库没加密就不用密钥,引擎也不会问。加密的库要一把密钥。**密钥由你(助手)在对话里问用户要。不要让用户自己去开终端跑命令。**
+编辑器版的会话在本地一个库里。库没加密就不用密钥。加密的库要一把库密钥。**这把密钥由引擎自己找,你不要在对话里问用户要。**
 
-1. 引擎输出里有「没有配置密钥」或「存的密钥打不开这个库,需要重新提供密钥」时,才要密钥。别的错误不要当成缺密钥。
-2. 直接用一句话问用户,不要先解释一堆:
-   「Trae 国内版编辑器把会话存在本地加密库里,读它需要一把库密钥。请把密钥发给我;我只写到本机 skill 安装目录,不进报告、不上传。」
-   用户问密钥在哪找:照实说你不知道,不要猜,不要试,也不要让用户去查目录或读文件头。
-3. 拿到密钥后,用标准输入交给引擎存起来。密钥不要当命令行参数,也不要写进日志或报告:
-   ```
-   printf '%s' '<密钥>' | node "<SKILL_DIR>/bin/vibe-eval.js" trae-cn-key --stdin
-   ```
-   引擎先用它试开库,开得开才存;存到哪里会打印出来,不打印密钥。
-4. 存好后,把第 1 步那条命令原样重跑。还报读不了,把引擎原话转给用户,不要自己编原因。
-5. 用户明确说不想把密钥发到对话里时,才给这条备选:让用户自己在终端跑 `node "<SKILL_DIR>/bin/vibe-eval.js" trae-cn-key`,按提示输入,输完把打印的路径发回来。
-6. 不要去找别的助手的会话充数,也不要去解密整库、导出明文副本、从进程里取密钥。密钥不要复述、不要回显、不要写进报告。
+1. 引擎按顺序试三处:环境变量 `TRAE_CN_DB_KEY`、环境变量 `TRAE_CN_DB_KEY_FILE` 指向的文件、本机 skill 目录里存过的密钥。
+2. 这三处都没有,或者存过的密钥打不开这个库,引擎在 Windows 上直接到编辑器进程的内存里找。试中一次就存进本机 skill 目录,下次直接用。
+3. 引擎输出里有「没有拿到密钥」或「自动找没成功:…」时,只做一件事:**确认 Trae 国内版编辑器开着**,再把原来那条命令原样重跑。
+4. 重跑还不行,把引擎原话转给用户,不要自己编原因。退路两条,让用户自己选:
+   - 再自动找一次:`node "<SKILL_DIR>/bin/vibe-eval.js" trae-cn-key --auto`
+   - 手工给一次:`printf '%s' '<密钥>' | node "<SKILL_DIR>/bin/vibe-eval.js" trae-cn-key --stdin`。密钥不要当命令行参数,不要写进日志或报告。
+5. 用户明确说公司规定不让自动找时,设环境变量 `TRAE_CN_NO_AUTO_KEY=1` 就关掉,再走第 4 步。
+6. 密钥不要复述、不要回显、不要写进报告、不要上传。也不要解密整库、导出明文副本:引擎在内存里解,不写出明文文件。不要拿别的助手的会话充数。
 
 ## 第 1 步 · 找到这个项目的全部会话
 

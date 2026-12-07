@@ -56,6 +56,17 @@ npx -y skills remove vibe-eval -g      # 卸载(project-eval 同理)
   安装统计(装了哪个仓、哪个 skill、哪些 agent)。这不是本仓的行为。不想发,
   先设 `DISABLE_TELEMETRY=1` 再装。
 
+## vibe-eval 1.1.15
+
+这一版让 Trae 国内版编辑器库的密钥自己找,不再问人。评分规则仍是 14,量表版本仍是 2,1.1.14 和 1.1.15 的报告可以直接比较。
+
+- **密钥自动找。** 加密库缺密钥时,引擎在 Windows 上到编辑器进程的内存里找:先按两种写法找 64 位十六进制串,再拿库第 1 页的校验码逐个验,验中才用。找到就存进本机 skill 安装目录,下次直接用。
+- **取密钥顺序多一步。** 环境变量 → 密钥文件 → 存下的文件 → 自动找。存的密钥打不开库时,再自动找一次。
+- **可以关掉。** 设环境变量 `TRAE_CN_NO_AUTO_KEY=1` 就不自动找,改用 `trae-cn-key` 手工给一次。
+- **提示改了。** 读不到时报「没有拿到密钥」,并写明自动找为什么没成功。不打印密钥。
+- **修一处证据配对。** 编辑器把工具结果放在助手那条消息里。以前工具调用全记成没有结果,现在错误与被打断都认得出来。
+- **没有验证的部分。** 自动找在 Linux 上只验证了降级路径和样例库,没在真实的 Windows 编辑器上跑过。
+
 ## vibe-eval 1.1.14
 
 只改怎么要 Trae 国内版编辑器库的密钥,不改评分。评分规则仍是 14,量表版本仍是 2,1.1.13 和 1.1.14 的报告可以直接比较。
@@ -287,7 +298,7 @@ npx -y skills add Ant-Intelligence/public-skills --skill vibe-eval -g -a pi -a u
 
 本仓 tag(`vX.Y.Z`)与根目录 `manifest.json` 的 `release_version` 一致;
 `manifest.json` 记录每个文件的 SHA-256,可逐文件复核镜像内容。1.0.0 起两个
-skill 的版本号分开:vibe-eval 是 1.1.13,project-eval 仍是 0.4.4(本次未改动)。CI 每次推送在 Ubuntu 与 Windows 上自动做六 agent id 的安装冒烟
+skill 的版本号分开:vibe-eval 是 1.1.15,project-eval 仍是 0.4.4(本次未改动)。CI 每次推送在 Ubuntu 与 Windows 上自动做六 agent id 的安装冒烟
 (五家 + OpenCode)。
 
 ## 平台验证面(如实)

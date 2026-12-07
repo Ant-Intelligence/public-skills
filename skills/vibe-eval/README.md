@@ -139,7 +139,7 @@ npx -y skills add ./public-skills --skill vibe-eval -g
 | DeepSeek harness | `dsh` | `~/.dsh/`,环境变量 `DSH_HOME` 可改 |
 | CodeBuddy | `codebuddy` | `~/.codebuddy/`,环境变量 `CODEBUDDY_CONFIG_DIR` 可改 |
 | Trae | `trae` | `~/.trae/cli/sessions/`,环境变量 `TRAE_HOME` 可改 |
-| Trae 国内版 | `trae-cn` | 命令行版:`~/.trae-cn/cli/sessions/`,环境变量 `TRAE_CN_HOME` 可改。编辑器版:`%APPDATA%\Trae CN\ModularData\ai-agent\database.db`,环境变量 `TRAE_CN_DB` 可改;加密时助手在对话里问一次密钥,之后用存下的(见下文) |
+| Trae 国内版 | `trae-cn` | 命令行版:`~/.trae-cn/cli/sessions/`,环境变量 `TRAE_CN_HOME` 可改。编辑器版:`%APPDATA%\Trae CN\ModularData\ai-agent\database.db`,环境变量 `TRAE_CN_DB` 可改;加密时引擎自动找密钥,不用问用户(见下文) |
 | Qoder | `qoder` | `~/.qoder/`、`~/.qoder-cn/` |
 | Codex | `codex` | `~/.codex/sessions/`,环境变量 `CODEX_HOME` 可改 |
 
@@ -173,22 +173,21 @@ node ~/.claude/skills/vibe-eval/bin/vibe-eval.js current
 
 **Trae 国内版编辑器(IDE)的会话在本地一个库里。** 路径是 `%APPDATA%\Trae CN\ModularData\ai-agent\database.db`,可以用环境变量 `TRAE_CN_DB` 指到别处。库可能加密,也可能没加密:
 
-1. 没加密:照常跑 `current` 或 `evidence`,不需要密钥,助手也不会问。
-2. 加密,第一次用:助手会在对话里问你要一次库密钥。你把密钥发给它就行,不用开终端。它只把密钥写到本机 skill 安装目录,不进报告,不上传。
-3. 密钥存在 skill 安装目录下的 `trae-cn-key.json`。skill 装在用户级就存用户级,装在项目级就存项目级。以后不用再给。
-4. 不想把密钥发到对话里:自己开终端跑下面这条,按提示输入。路径换成你那个助手的落点。
+1. 没加密:照常跑 `current` 或 `evidence`,不需要密钥。
+2. 加密:引擎自己找密钥,你不用动手。它按顺序试三处:环境变量 `TRAE_CN_DB_KEY`、环境变量 `TRAE_CN_DB_KEY_FILE` 指向的文件、本机 skill 安装目录里存过的密钥。三处都没有,就在 Windows 上到 Trae 国内版编辑器的进程内存里找。找到的密钥先试开库,开得开才存,存进本机 skill 安装目录。
+3. 自动找没成功:先确认 Trae 国内版编辑器开着,再把命令重跑一次。还不行,自己开终端跑下面这条,让它再自动找一次。路径换成你那个助手的落点。
    ```bash
-   node ~/.claude/skills/vibe-eval/bin/vibe-eval.js trae-cn-key
+   node ~/.claude/skills/vibe-eval/bin/vibe-eval.js trae-cn-key --auto
    ```
-   也可以把密钥从标准输入送进去:`trae-cn-key --stdin < 密钥文件`。
+4. 公司规定不让读进程内存:设环境变量 `TRAE_CN_NO_AUTO_KEY=1` 关掉自动找,再手工给一次。跑 `trae-cn-key` 按提示输入,或把密钥从标准输入送进去:`trae-cn-key --stdin < 密钥文件`。
 5. 想让助手先核对再评,让它跑 `db-check <项目目录>`。它只读,不评分,只打印库路径、能不能读、表名、项目是否匹配、目标会话的用户/助手消息条数。不打印正文,也不打印密钥。
 
-**这个文件是明文,里面就是库密钥。** 只放在本机,不写进报告,也不上传。别把它拷到别处,别提交进仓库。
+**`trae-cn-key.json` 是明文文件,里面就是库密钥。** 它在 skill 安装目录下,skill 装在用户级就存用户级,装在项目级就存项目级。只放在本机,不写进报告,也不上传。别把它拷到别处,别提交进仓库。
 
-**什么时候要再给一次。** 引擎每次先用存的密钥试开库。打不开就报「存的密钥打不开这个库,需要重新提供密钥」,这时再跑一次第 2 步,会覆盖旧的。也可以用环境变量 `TRAE_CN_DB_KEY`,或把密钥写进文件、把文件路径写进 `TRAE_CN_DB_KEY_FILE`;配了环境变量就用环境变量。
+**什么时候要再给一次。** 引擎每次先用存的密钥试开库。打不开(例如编辑器换过密钥)就再自动找一次;自动找也不行,才需要手工给一次,给了会覆盖旧的。也可以直接用环境变量 `TRAE_CN_DB_KEY`,或把密钥写进文件、把文件路径写进 `TRAE_CN_DB_KEY_FILE`;配了环境变量就用环境变量。
 
-本 skill 用密钥以只读方式打开原库,不导出,不生成明文副本,也不去进程里提取密钥。库打不开,`db-check` 和评分都会说「检测到本地库,但未能读取」,不会说成「没有会话」。编辑器版这条路径只在合成库上验证过,还没对着真实机器的库核对过。只用编辑器版的人,先用 `db-check` 核对;不通过就先用命令行版评。
+本 skill 以只读方式打开原库,不解密整库、不导出明文副本,明文只在内存里用。自动找只在 Windows 上做,只读 Trae 国内版编辑器进程自己的内存,找到的密钥先试开库再存。库打不开,`db-check` 和评分都会说「检测到本地库,但未能读取」,不会说成「没有会话」。编辑器版这条路径只在合成库上验证过,还没对着真实机器的库核对过。只用编辑器版的人,先用 `db-check` 核对;不通过就先用命令行版评。
 
 **DeepSeek harness 的插件 `dsh-session-log-deepseek` 会把会话记录上传到 DeepSeek。** 那是 dsh 自己的行为,和本 skill 无关。本 skill 只读本地文件。
 
-版本 1.1.14 · 口径 14 · 量表 v2
+版本 1.1.15 · 口径 14 · 量表 v2
