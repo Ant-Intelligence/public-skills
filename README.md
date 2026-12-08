@@ -56,6 +56,14 @@ npx -y skills remove vibe-eval -g      # 卸载(project-eval 同理)
   安装统计(装了哪个仓、哪个 skill、哪些 agent)。这不是本仓的行为。不想发,
   先设 `DISABLE_TELEMETRY=1` 再装。
 
+## vibe-eval 1.1.17
+
+只改说明文档,不改代码,不改评分。评分规则仍是 14,量表版本仍是 2,1.1.11 到 1.1.17 的报告可以直接比较。
+
+- **全自动。** 说一句「评一下」或输入 `/vibe-eval`,一次跑完,中间不问问题:不问用哪家助手、不问读不读项目文档、不问要不要上云。项目文档默认读,报告只放本地;你要分享链接,再自己说。
+- **评哪个项目。** 就在你激活 skill 的那个工作区。这个项目在几家助手(claude code、codex、trae 国内版、pi、dsh 等)里都干过活,就把这几家的会话全找出来,合成一份评。这一条引擎本来就会,这次把「不问、默认全评」写进说明书。
+- **密钥也不问。** Trae 国内版编辑器的库密钥由引擎自己找,不在对话里问你要,也不让你开终端。
+
 ## vibe-eval 1.1.16
 
 修 1.1.15 自动找密钥在真实 Windows 机器上跑不起来的问题,不改评分。评分规则仍是 14,量表版本仍是 2,1.1.15 和 1.1.16 的报告可以直接比较。
@@ -307,7 +315,7 @@ npx -y skills add Ant-Intelligence/public-skills --skill vibe-eval -g -a pi -a u
 
 本仓 tag(`vX.Y.Z`)与根目录 `manifest.json` 的 `release_version` 一致;
 `manifest.json` 记录每个文件的 SHA-256,可逐文件复核镜像内容。1.0.0 起两个
-skill 的版本号分开:vibe-eval 是 1.1.15,project-eval 仍是 0.4.4(本次未改动)。CI 每次推送在 Ubuntu 与 Windows 上自动做六 agent id 的安装冒烟
+skill 的版本号分开:vibe-eval 是 1.1.17,project-eval 仍是 0.4.4(本次未改动)。CI 每次推送在 Ubuntu 与 Windows 上自动做六 agent id 的安装冒烟
 (五家 + OpenCode)。
 
 ## 平台验证面(如实)
