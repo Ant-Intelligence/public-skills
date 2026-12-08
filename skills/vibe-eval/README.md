@@ -175,7 +175,12 @@ node ~/.claude/skills/vibe-eval/bin/vibe-eval.js current
 
 1. 没加密:照常跑 `current` 或 `evidence`,不需要密钥。
 2. 加密:引擎自己找密钥,你不用动手。它按顺序试三处:环境变量 `TRAE_CN_DB_KEY`、环境变量 `TRAE_CN_DB_KEY_FILE` 指向的文件、本机 skill 安装目录里存过的密钥。三处都没有,就在 Windows 上到 Trae 国内版编辑器的进程内存里找。找到的密钥先试开库,开得开才存,存进本机 skill 安装目录。
-3. 自动找没成功:先确认 Trae 国内版编辑器开着,再把命令重跑一次。还不行,自己开终端跑下面这条,让它再自动找一次。路径换成你那个助手的落点。
+3. 自动找没成功:提示里会写清是哪种原因,按它处理。
+   - 「没有找到 Trae 国内版的进程」:编辑器没开,打开它再把命令重跑一次。
+   - 「没找到能打开这个库的密钥」:编辑器开着但库没解锁,关掉编辑器再打开,然后重跑一次。
+   - 「自动找密钥的脚本没有跑起来」或「自动找密钥的脚本报错」:这台机器上自动找跑不起来,重跑没用,直接走第 4 步手工给一次。
+
+   还不行,自己开终端跑下面这条,让它再自动找一次。路径换成你那个助手的落点。
    ```bash
    node ~/.claude/skills/vibe-eval/bin/vibe-eval.js trae-cn-key --auto
    ```
@@ -190,4 +195,4 @@ node ~/.claude/skills/vibe-eval/bin/vibe-eval.js current
 
 **DeepSeek harness 的插件 `dsh-session-log-deepseek` 会把会话记录上传到 DeepSeek。** 那是 dsh 自己的行为,和本 skill 无关。本 skill 只读本地文件。
 
-版本 1.1.15 · 口径 14 · 量表 v2
+版本 1.1.16 · 口径 14 · 量表 v2
