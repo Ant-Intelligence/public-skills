@@ -40,12 +40,13 @@ npx -y skills remove vibe-eval -g      # 卸载(project-eval 同理)
   不再需要 Python。project-eval 仍是纯标准库 Python 脚本,需要 **Python 3.9+**:
   Ubuntu / macOS 用 `python3`;Windows 用 `py -3`(回退 `python`),路径加引号,
   并加 `-X utf8` 防中文乱码。
-- **数据源边界**:vibe-eval 1.1.10 起读九个助手命令行版的会话记录:Claude Code、
+- **数据源边界**:vibe-eval 1.1.18 起读十个助手的会话记录:Claude Code、
   Kimi Code、Pi、DeepSeek harness(`dsh`)、CodeBuddy、Trae、Trae 国内版、Qoder、
-  Codex。Trae、Trae 国内版与 Codex 是试用。Trae 国内版编辑器(IDE)的会话在本地
-  一个加密库里,配了密钥才能读;其余各家的编辑器版聊天记录仍读不了。Cursor / ZCode
-  里也能跑这个 skill,但它们自己的会话记录不支持;本机没有这九家的记录时会如实列空、
-  打不了分。project-eval 评本地项目目录,任意 agent 下语义一致。
+  Codex、Cursor。Trae、Trae 国内版、Codex 与 Cursor 是试用。Trae 国内版编辑器
+  (IDE)的会话在本地一个加密库里,配了密钥才能读;Cursor 读它自己的本地库,明文,
+  不用密钥。其余各家的编辑器版聊天记录仍读不了。ZCode 里也能跑这个 skill,但它自己
+  的会话记录不支持;本机没有这十家的记录时会如实列空、打不了分。project-eval 评本地
+  项目目录,任意 agent 下语义一致。
 - **数据交底(如实,不夸大)**:评分默认仅本地、零出网;上云是 opt-in——
   - project-eval 整包轨(`--upload`):上送最终报告与脱敏统计,密钥命中即拒传、
     零原文;链接只绑认领账号;
@@ -55,6 +56,19 @@ npx -y skills remove vibe-eval -g      # 卸载(project-eval 同理)
 - **skills CLI 的安装统计**:`npx skills add` 默认向 skills CLI 的作者发一次匿名
   安装统计(装了哪个仓、哪个 skill、哪些 agent)。这不是本仓的行为。不想发,
   先设 `DISABLE_TELEMETRY=1` 再装。
+
+## vibe-eval 1.1.18
+
+加 Cursor 编辑器的读取器(试用),并修掉读大库时占内存过多的问题。评分规则仍是 14,量表版本仍是 2,1.1.11 到 1.1.18 的报告可以直接比较。
+
+- **Cursor 的会话能评了。** Cursor 把会话存在本地一个库里,Windows 上的路径是 `%APPDATA%\Cursor\User\globalStorage\state.vscdb`。这个库是明文的,不要密钥。1.1.18 起直接读。
+- **只读没被撤回的对话。** 你在 Cursor 里撤回或改写过的消息,引擎不读。项目按库里记的目录归属,对不上时再看工作区文件。
+- **读到的是十个助手。** 不写 `--agent` 时,Cursor 和另外九家一起找,合成一份评。
+- **新增 `cursor-check <项目目录>`。** 只读检查四样:库能不能打开、你给的项目在不在库里、目标会话的用户和助手各多少条。不评分,不打印正文。先确认读得到,再评。
+- **库里没有会话时,直接说清。** Cursor 的库在、但没数到你项目的会话时,`agents` 和 `current` 会说「库已读取,共几个会话、几个对得上」;库打不开时说「库在、但读不了」。不用猜是不是项目目录写错。
+- **还没对着真实 Cursor 库核对过。** 字段按开源项目 cursor-history 0.19.0 的读法写,标「试用」。验收方式:安装时勾 Cursor,在 Cursor 里开这个项目,输入 `/vibe-eval`。
+- **修了读大库占内存的问题。** 读 Cursor 和 Trae 国内版的库时,先只读索引页,确认要了才读整条记录。
+- **区分度未验证。** 区分度检验 K1 到 K4 这次没重跑。
 
 ## vibe-eval 1.1.17
 

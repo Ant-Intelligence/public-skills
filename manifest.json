@@ -1,185 +1,185 @@
 {
-  "release_version": "1.1.17",
-  "files": [
-    {
-      "path": "skills/project-eval/.project-eval-skill",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "skills/project-eval/CHANGELOG.md",
-      "sha256": "b297b618a89439d645f0dbc1367599d8b65d6433957cd97ca5eefda50c4ba343"
-    },
-    {
-      "path": "skills/project-eval/SKILL.md",
-      "sha256": "b6d8d8209b1ff8d01995192fbf12fb625ba734ed6ea1f2a51407d43c31b401e2"
-    },
-    {
-      "path": "skills/project-eval/domain_content.py",
-      "sha256": "bec9bfb08259b05726ddbcbf2770e5124992da58f4a362053ba4e679ce3835ea"
-    },
-    {
-      "path": "skills/project-eval/learning.json",
-      "sha256": "7244744f0cbaf256af2e0000652a79031098910412493ca4b66645c240505266"
-    },
-    {
-      "path": "skills/project-eval/manifest.json",
-      "sha256": "d8382d477639b71d6ded010767b867cabeff2a70ab59afa23c36343600b89b8a"
-    },
-    {
-      "path": "skills/project-eval/rulers/design.json",
-      "sha256": "473e41b762a7e2046dfb54b2d868b3fc4724554e3282d1b6e5ab5e8d764da7dd"
-    },
-    {
-      "path": "skills/project-eval/rulers/general.json",
-      "sha256": "136fb4b6cda713736883fc65d0b362120ae0e8fbf76c122455935389a3abe29b"
-    },
-    {
-      "path": "skills/project-eval/rulers/prd.json",
-      "sha256": "177513b2d757aeab16a71bc70f1abe836704eda490655b25afc0a31f2f077b86"
-    },
-    {
-      "path": "skills/project-eval/rulers/requirements.json",
-      "sha256": "63b5fef74d3d793f52cb36663d39157ed96f993e7f87f5e926686b92f8e8f641"
-    },
-    {
-      "path": "skills/project-eval/rulers/test.json",
-      "sha256": "2952d7abe5266e4b5dd9969e29c7be2641bd555ee14ccd7ed414bedf9ad605bf"
-    },
-    {
-      "path": "skills/project-eval/rules.json",
-      "sha256": "1a70d5eeb9685905f9f11db9b72372760ed7f0be4a46fa526d477bd7147d690a"
-    },
-    {
-      "path": "skills/project-eval/score_session.py",
-      "sha256": "29c4af919933719bcd0171aec2f8993de913e95c584d172fe0748c14a5a819bb"
-    },
-    {
-      "path": "skills/project-eval/upload_report.py",
-      "sha256": "6e99e7fa8c24fa1c2bb45f7acf20109d90b5ea66cc5d99337290a2cfb3757082"
-    },
-    {
-      "path": "skills/vibe-eval/README.md",
-      "sha256": "6bac65507eaf3e9181237ee378905ed53a8c5bd483c3714b26aa1b90cde7c351"
-    },
-    {
-      "path": "skills/vibe-eval/SKILL.md",
-      "sha256": "d41802fb6c36170cbe6cc25458146959000b18dfbf5b62b74485123e2a7e1849"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/A1.json",
-      "sha256": "eec9c926a42279c91b6f397dce854d7910d8a0e12c55281eb284acff840c942d"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/A2.json",
-      "sha256": "08dcac9f348dea35fb148976135d88e851b9ccf0c1f126b23c6f99a75bd1be29"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/A3.json",
-      "sha256": "f12951b4ded0b0d0c7d81b93d0d986766ce56bbd4461afe0306b22c36773684f"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/A4.json",
-      "sha256": "cb6713e75f5eb1ab90052d33695634e57efcf40445ebdbd84010fe9436fb463b"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/A5.json",
-      "sha256": "f7e3b038affb4576fa1ba4bdecb7108ad7f447a3a6e1a185fe3262f49c71ff98"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/A6.json",
-      "sha256": "8b4b964503d3aec53d7a186424f2a6e2bbdea71e18c5a127f761e82a53c7443b"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/B1.json",
-      "sha256": "be054c2f6c4d990347e8184c5fb5d9a3b816b458901baba21f3f74f39f76c950"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/B10.json",
-      "sha256": "9524490f7702e4714b639a12714bab25f484f0aadf8989119316fbe82faaed7a"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/B2.json",
-      "sha256": "dae2e3895ecaeece9fa5b112e53aaee69913f20c10838700562cf43ac4d74c51"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/B3.json",
-      "sha256": "31354832f0b223dd496f50f37cb8f986c714455b2eda2acc70443d8e5ed59082"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/B4.json",
-      "sha256": "dca7f98830bedae2325512a8550fca8835bed2335a510a2f0d9c2adf7d33f143"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/B5.json",
-      "sha256": "5ee102fce89328599b8a437f94c195e30700e10cb6c93a862d4c709ad9c7762a"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/B6.json",
-      "sha256": "a347489b2096f3976e047cd49053565f5501ba45e2bb2326a5ddd234ee177969"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/B7.json",
-      "sha256": "3a2f261db4c8924b7446f9456b30945e325dfd06d3f5b973f4d7fa72d0b3c7fd"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/B8.json",
-      "sha256": "c8ce52b36f5b98343ceca9811caf038105478e266d641bd65177eebcf05f0399"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/B9.json",
-      "sha256": "3d5a7c44a7505b3887584dc6e4a974d49592fc93a58e9e6a425e1265ca112781"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/C1.json",
-      "sha256": "33982e8dac80253cef19eb0be363baaad60407858f406e1f9863c61db4e24c5e"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/C2.json",
-      "sha256": "31a3037d7011000805ceffa73b4f008ccdb4cebff0c6dded2d73464fb4d568c1"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/C3.json",
-      "sha256": "bd5971ffd86ca68b4fb132230630b36791e0d5eef7dbd7507b33c752401912ca"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/C4.json",
-      "sha256": "54acce3c7bbedaafd85e87e99064e79b70222aa99042d5bcd615f6a99b6496ee"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/C5.json",
-      "sha256": "fe12f9b47f8aefae396a094600c790597821de5d8efb3363f60619bb549f9ad6"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/D1.json",
-      "sha256": "f631151dd161f93de1427ab22c17ec8977ca1d2b42e8cf317c7fdf5199fe303a"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/D2.json",
-      "sha256": "980f68c4a6e1de111decc79b24fd52ede4c7ef77f52e2abb32baa90f1c45cd47"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/D3.json",
-      "sha256": "a457802e4d44f91a4b2a375d8c629c57dcc3256cb983413cb7d4544bc87ac37d"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/D4.json",
-      "sha256": "42ce92fae48829fbd60298a211677834dc233c01290bd7ef6e2dc0a2e753cf58"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/D5.json",
-      "sha256": "85fb3872ffa0f8a7253f73d2b9b634e52d35c3199fabf4704dbf96007fea15a0"
-    },
-    {
-      "path": "skills/vibe-eval/anchors/_prompt.md",
-      "sha256": "ef2aa883aed396b256e963f302eef2fe1fb562717e59fc9a43f27ac4f3b0f6a3"
-    },
-    {
-      "path": "skills/vibe-eval/bin/vibe-eval.js",
-      "sha256": "a3374b970e9b051f7e22dd73a9b5632e399f58bded1cf42c90e2db2e2c7bef2b"
-    },
-    {
-      "path": "skills/vibe-eval/manifest.json",
-      "sha256": "15814c9229d8030c8a0720409f3f3a9add937d6e5d8a216b5085e9cbd9593733"
-    }
-  ]
+ "release_version": "1.1.18",
+ "files": [
+  {
+   "path": "skills/project-eval/.project-eval-skill",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "skills/project-eval/CHANGELOG.md",
+   "sha256": "b297b618a89439d645f0dbc1367599d8b65d6433957cd97ca5eefda50c4ba343"
+  },
+  {
+   "path": "skills/project-eval/SKILL.md",
+   "sha256": "b6d8d8209b1ff8d01995192fbf12fb625ba734ed6ea1f2a51407d43c31b401e2"
+  },
+  {
+   "path": "skills/project-eval/domain_content.py",
+   "sha256": "bec9bfb08259b05726ddbcbf2770e5124992da58f4a362053ba4e679ce3835ea"
+  },
+  {
+   "path": "skills/project-eval/learning.json",
+   "sha256": "7244744f0cbaf256af2e0000652a79031098910412493ca4b66645c240505266"
+  },
+  {
+   "path": "skills/project-eval/manifest.json",
+   "sha256": "d8382d477639b71d6ded010767b867cabeff2a70ab59afa23c36343600b89b8a"
+  },
+  {
+   "path": "skills/project-eval/rulers/design.json",
+   "sha256": "473e41b762a7e2046dfb54b2d868b3fc4724554e3282d1b6e5ab5e8d764da7dd"
+  },
+  {
+   "path": "skills/project-eval/rulers/general.json",
+   "sha256": "136fb4b6cda713736883fc65d0b362120ae0e8fbf76c122455935389a3abe29b"
+  },
+  {
+   "path": "skills/project-eval/rulers/prd.json",
+   "sha256": "177513b2d757aeab16a71bc70f1abe836704eda490655b25afc0a31f2f077b86"
+  },
+  {
+   "path": "skills/project-eval/rulers/requirements.json",
+   "sha256": "63b5fef74d3d793f52cb36663d39157ed96f993e7f87f5e926686b92f8e8f641"
+  },
+  {
+   "path": "skills/project-eval/rulers/test.json",
+   "sha256": "2952d7abe5266e4b5dd9969e29c7be2641bd555ee14ccd7ed414bedf9ad605bf"
+  },
+  {
+   "path": "skills/project-eval/rules.json",
+   "sha256": "1a70d5eeb9685905f9f11db9b72372760ed7f0be4a46fa526d477bd7147d690a"
+  },
+  {
+   "path": "skills/project-eval/score_session.py",
+   "sha256": "29c4af919933719bcd0171aec2f8993de913e95c584d172fe0748c14a5a819bb"
+  },
+  {
+   "path": "skills/project-eval/upload_report.py",
+   "sha256": "6e99e7fa8c24fa1c2bb45f7acf20109d90b5ea66cc5d99337290a2cfb3757082"
+  },
+  {
+   "path": "skills/vibe-eval/README.md",
+   "sha256": "dc5c768f5001519fe669441ce66fd28ccdc0c7c4d902c23c1eb998218195068b"
+  },
+  {
+   "path": "skills/vibe-eval/SKILL.md",
+   "sha256": "db5b371dd831ce75835e981e8512f8d085a221b767ea6dbeadccfcc4d7ed8616"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/A1.json",
+   "sha256": "eec9c926a42279c91b6f397dce854d7910d8a0e12c55281eb284acff840c942d"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/A2.json",
+   "sha256": "08dcac9f348dea35fb148976135d88e851b9ccf0c1f126b23c6f99a75bd1be29"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/A3.json",
+   "sha256": "f12951b4ded0b0d0c7d81b93d0d986766ce56bbd4461afe0306b22c36773684f"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/A4.json",
+   "sha256": "cb6713e75f5eb1ab90052d33695634e57efcf40445ebdbd84010fe9436fb463b"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/A5.json",
+   "sha256": "f7e3b038affb4576fa1ba4bdecb7108ad7f447a3a6e1a185fe3262f49c71ff98"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/A6.json",
+   "sha256": "8b4b964503d3aec53d7a186424f2a6e2bbdea71e18c5a127f761e82a53c7443b"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/B1.json",
+   "sha256": "be054c2f6c4d990347e8184c5fb5d9a3b816b458901baba21f3f74f39f76c950"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/B10.json",
+   "sha256": "9524490f7702e4714b639a12714bab25f484f0aadf8989119316fbe82faaed7a"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/B2.json",
+   "sha256": "dae2e3895ecaeece9fa5b112e53aaee69913f20c10838700562cf43ac4d74c51"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/B3.json",
+   "sha256": "31354832f0b223dd496f50f37cb8f986c714455b2eda2acc70443d8e5ed59082"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/B4.json",
+   "sha256": "dca7f98830bedae2325512a8550fca8835bed2335a510a2f0d9c2adf7d33f143"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/B5.json",
+   "sha256": "5ee102fce89328599b8a437f94c195e30700e10cb6c93a862d4c709ad9c7762a"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/B6.json",
+   "sha256": "a347489b2096f3976e047cd49053565f5501ba45e2bb2326a5ddd234ee177969"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/B7.json",
+   "sha256": "3a2f261db4c8924b7446f9456b30945e325dfd06d3f5b973f4d7fa72d0b3c7fd"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/B8.json",
+   "sha256": "c8ce52b36f5b98343ceca9811caf038105478e266d641bd65177eebcf05f0399"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/B9.json",
+   "sha256": "3d5a7c44a7505b3887584dc6e4a974d49592fc93a58e9e6a425e1265ca112781"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/C1.json",
+   "sha256": "33982e8dac80253cef19eb0be363baaad60407858f406e1f9863c61db4e24c5e"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/C2.json",
+   "sha256": "31a3037d7011000805ceffa73b4f008ccdb4cebff0c6dded2d73464fb4d568c1"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/C3.json",
+   "sha256": "bd5971ffd86ca68b4fb132230630b36791e0d5eef7dbd7507b33c752401912ca"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/C4.json",
+   "sha256": "54acce3c7bbedaafd85e87e99064e79b70222aa99042d5bcd615f6a99b6496ee"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/C5.json",
+   "sha256": "fe12f9b47f8aefae396a094600c790597821de5d8efb3363f60619bb549f9ad6"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/D1.json",
+   "sha256": "f631151dd161f93de1427ab22c17ec8977ca1d2b42e8cf317c7fdf5199fe303a"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/D2.json",
+   "sha256": "980f68c4a6e1de111decc79b24fd52ede4c7ef77f52e2abb32baa90f1c45cd47"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/D3.json",
+   "sha256": "a457802e4d44f91a4b2a375d8c629c57dcc3256cb983413cb7d4544bc87ac37d"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/D4.json",
+   "sha256": "42ce92fae48829fbd60298a211677834dc233c01290bd7ef6e2dc0a2e753cf58"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/D5.json",
+   "sha256": "85fb3872ffa0f8a7253f73d2b9b634e52d35c3199fabf4704dbf96007fea15a0"
+  },
+  {
+   "path": "skills/vibe-eval/anchors/_prompt.md",
+   "sha256": "ef2aa883aed396b256e963f302eef2fe1fb562717e59fc9a43f27ac4f3b0f6a3"
+  },
+  {
+   "path": "skills/vibe-eval/bin/vibe-eval.js",
+   "sha256": "66cd053c4c12010256660a15e7180e0296865f2ec0c2ba9a809da1ceb87ee792"
+  },
+  {
+   "path": "skills/vibe-eval/manifest.json",
+   "sha256": "623626d9fa80d1c38ea16ff4c5e3400c792105cd2fb886558c2985a3b5da351e"
+  }
+ ]
 }

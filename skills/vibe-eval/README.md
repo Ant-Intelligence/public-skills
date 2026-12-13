@@ -99,7 +99,7 @@ npx -y skills remove vibe-eval -g   # 卸载
 
 **全自动。** 说一句「评一下」或输入 `/vibe-eval` 就行,中间不会问你问题:不问用哪家助手、不问读不读文档、不问要不要上云。报告直接写出来。要评的项目就是你在哪个工作区里激活的 skill。
 
-一个项目常有好几个会话,也可能在几家助手里都开过。默认把这个项目在九家里的会话全部评,不是只评一个。没有对话内容的会话不算;续接旧会话时原样复制出来的会话,去掉重复记录后没有新的回复,也不算。
+一个项目常有好几个会话,也可能在几家助手里都开过。默认把这个项目在十家里的会话全部评,不是只评一个。没有对话内容的会话不算;续接旧会话时原样复制出来的会话,去掉重复记录后没有新的回复,也不算。
 
 报告写到 `./vibe-eval-reports/`,有 `.md` 与 `.html` 两份。HTML 带证据抽屉,能看到每个域的判分依据。
 
@@ -131,7 +131,7 @@ npx -y skills add ./public-skills --skill vibe-eval -g
 
 ## 数据源
 
-可以读九家助手的会话记录。默认把**当前项目在九家里的全部会话**合成一份一起评,用户不用选。
+可以读十家助手的会话记录。默认把**当前项目在十家里的全部会话**合成一份一起评,用户不用选。
 
 | 助手 | `--agent` 值 | 记录在哪 |
 |---|---|---|
@@ -144,10 +144,11 @@ npx -y skills add ./public-skills --skill vibe-eval -g
 | Trae 国内版 | `trae-cn` | 命令行版:`~/.trae-cn/cli/sessions/`,环境变量 `TRAE_CN_HOME` 可改。编辑器版:`%APPDATA%\Trae CN\ModularData\ai-agent\database.db`,环境变量 `TRAE_CN_DB` 可改;加密时引擎自动找密钥,不用问用户(见下文) |
 | Qoder | `qoder` | `~/.qoder/`、`~/.qoder-cn/` |
 | Codex | `codex` | `~/.codex/sessions/`,环境变量 `CODEX_HOME` 可改 |
+| Cursor | `cursor` | 编辑器本地库 `state.vscdb`,Windows 在 `%APPDATA%\Cursor\User\globalStorage\`,环境变量 `CURSOR_STATE_DB` 可改 |
 
 **一个会话算不算这个项目**:看会话开头记下的项目目录。它和给出的目录相同才算,不分大小写。在子目录里开的会话不算,名字相近的目录也不算。
 
-**只想评一家**:命令后面加 `--agent <id>`。不加就是九家一起评。给的是某家记录目录底下的文件或目录时,引擎按路径认出是哪家,只读那一家。
+**只想评一家**:命令后面加 `--agent <id>`。不加就是十家一起评。给的是某家记录目录底下的文件或目录时,引擎按路径认出是哪家,只读那一家。
 
 Claude Code 的多账号用逗号分隔。Windows 上 Claude Code 的记录在 `%USERPROFILE%\.claude\projects\`。WSL 读 Windows 侧用 `CLAUDE_CONFIG_DIR=/mnt/c/Users/<用户名>/.claude`。
 
@@ -157,7 +158,7 @@ Claude Code 的多账号用逗号分隔。Windows 上 Claude Code 的记录在 `
 node ~/.claude/skills/vibe-eval/bin/vibe-eval.js current
 ```
 
-它到九家的记录里找出当前项目的全部会话。输出像这样:
+它到十家的记录里找出当前项目的全部会话。输出像这样:
 
 ```
 项目 /home/alice/shop
@@ -167,11 +168,11 @@ node ~/.claude/skills/vibe-eval/bin/vibe-eval.js current
 下一步 evidence "/home/alice/shop"
 ```
 
-想评别的项目,跑 `coll-list`。它把九家的项目都列出来。同一个项目目录在几家都有记录时只列一行,写各家的会话数,下面写好了评它的命令。
+想评别的项目,跑 `coll-list`。它把十家的项目都列出来。同一个项目目录在几家都有记录时只列一行,写各家的会话数,下面写好了评它的命令。
 
 **两份报告要比分数,先看「记录来源」是否相同。** 只读一家的报告和读了几家的报告不能直接比。
 
-**Trae、Trae 国内版与 Codex 的记录格式还没对着真实记录核对过。** 两个 Trae 和 Codex 的读取器按各自程序的字段名写,本机没有这三家的真实记录可核对。报告里这三家后面标「试用」,报告里也会写明这一点。拿到真实记录核对之前,别拿这三家的分数定级。
+**Trae、Trae 国内版、Codex 与 Cursor 的记录格式还没对着真实记录核对过。** 两个 Trae、Codex 和 Cursor 的读取器按各自程序的字段名写,本机没有这四家的真实记录可核对。报告里这四家后面标「试用」,报告里也会写明这一点。拿到真实记录核对之前,别拿这四家的分数定级。
 
 **Trae 国内版编辑器(IDE)的会话在本地一个库里。** 路径是 `%APPDATA%\Trae CN\ModularData\ai-agent\database.db`,可以用环境变量 `TRAE_CN_DB` 指到别处。库可能加密,也可能没加密:
 

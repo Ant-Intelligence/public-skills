@@ -1,6 +1,6 @@
 ---
 name: vibe-eval
-description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 Claude Code、Kimi Code、Pi、DeepSeek harness、CodeBuddy、Trae、Trae 国内版、Qoder、Codex 九家的会话记录加项目文档(架构/spec/设计),按 L1–L4 四层 + 26 能力域打中文评分卡。主流程 = 引擎到九家助手的记录里找出当前项目的全部会话,合成一份 → 逐域判定 → 出报告。当用户说「评一下我这次 vibe coding / AI 使用水平」「给我的会话打分」「生成我的能力画像」或要求 vibe-eval 时使用。全自动:不提问、不等确认、一次跑完;报告只放本地,上云要用户自己说。只评这九家的会话记录;Trae 国内版编辑器版的记录在本地加密库里,库密钥由引擎自己找(Windows 上从编辑器进程内存里取),不用问用户。
+description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 Claude Code、Kimi Code、Pi、DeepSeek harness、CodeBuddy、Trae、Trae 国内版、Qoder、Codex、Cursor 十家的会话记录加项目文档(架构/spec/设计),按 L1–L4 四层 + 26 能力域打中文评分卡。主流程 = 引擎到十家助手的记录里找出当前项目的全部会话,合成一份 → 逐域判定 → 出报告。当用户说「评一下我这次 vibe coding / AI 使用水平」「给我的会话打分」「生成我的能力画像」或要求 vibe-eval 时使用。全自动:不提问、不等确认、一次跑完;报告只放本地,上云要用户自己说。只评这十家的会话记录;Trae 国内版编辑器版的记录在本地加密库里,库密钥由引擎自己找(Windows 上从编辑器进程内存里取),不用问用户。
 ---
 
 # vibe-eval
@@ -13,7 +13,7 @@ description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 C
 
 - 需要 Node.js 18 或更高。命令一律写作 `node "<SKILL_DIR>/bin/vibe-eval.js"`。
 - 路径**一律加双引号**,防空格与中文用户名把参数拆开。
-- 可以读九家的会话记录:
+- 可以读十家的会话记录:
 
 | 助手 | `--agent` 值 | 记录在哪 |
 |---|---|---|
@@ -26,6 +26,7 @@ description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 C
 | Trae 国内版 | `trae-cn` | 命令行版 `~/.trae-cn/cli/sessions/`(`TRAE_CN_HOME` 可改);编辑器版 `%APPDATA%\Trae CN\ModularData\ai-agent\database.db`(`TRAE_CN_DB` 可改),加密时引擎自动找密钥,不用问用户(见下文) |
 | Qoder | `qoder` | `~/.qoder/`、`~/.qoder-cn/` |
 | Codex | `codex` | `~/.codex/sessions/`(`CODEX_HOME` 可改) |
+| Cursor | `cursor` | 编辑器本地库 `state.vscdb`(Windows 在 `%APPDATA%\Cursor\User\globalStorage\`,`CURSOR_STATE_DB` 可改) |
 
 - 记录目录通常在工作区外,agent 可能要求授权:放行读取即可,不要改评分口径。
 - 在别的助手里也能跑本 skill。skill 在哪个助手里跑,和读谁的记录,是两件事。
@@ -36,7 +37,7 @@ description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 C
 
 - 引擎按「会话开头记录的项目目录」比对,子目录里开的会话不算。所以传根目录,不传子目录。
 - 拿不到工作区根目录时,先跑一次不带目录的 `current`(它用当前命令行所在目录),看它报的项目对不对;不对就换成工作区根目录重跑。
-- 九个助手都找,不用挑。用户这次作业用过几家,就自动合几家。不要问「你用哪个助手」。
+- 十个助手都找,不用挑。用户这次作业用过几家,就自动合几家。不要问「你用哪个助手」。
 
 ## Trae 国内版编辑器:密钥自动找,不问用户
 
@@ -58,7 +59,7 @@ description: 评估用户驾驭 AI 编程助手的水平(vibe-eval 评人),对 C
    某一家后面写着「试用」:这家的读取器还没对着真实记录核对过,顺口提一句这一家的证据可能不全。
    有「没算的会话」一行时也念出来:这些会话开头的目录不是这个项目目录(常见的是在子目录里开的),按规则不算。
 3. **项目文档读不读不用问。** 默认一起读。只有用户激活 skill 时明确说了不读,才在第 2 步的命令加 `--no-docs`。
-4. **报 `E_SRC_NO_CURRENT`**:九家都找过了,这个项目没有记录。把输出里的「已扫描」一行原话抄给用户,把 `current` 报的项目路径也抄出来,然后停。不要问「你用哪个助手」,不要自己挑一个别的项目去评。
+4. **报 `E_SRC_NO_CURRENT`**:十家都找过了,这个项目没有记录。把输出里的「已扫描」一行原话抄给用户,把 `current` 报的项目路径也抄出来,然后停。不要问「你用哪个助手」,不要自己挑一个别的项目去评。
 5. **用户激活时点名了别的项目**(例如「评 /path/to/proj」),用那个目录,不用当前工作区。
 6. **用户激活时点名了只评某一家**,第 2 步加 `--agent <id>`(id 见上表)。
 
