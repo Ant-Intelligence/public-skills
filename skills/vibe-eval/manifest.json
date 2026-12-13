@@ -1,6 +1,6 @@
 {
   "name": "vibe-eval",
-  "version": "1.1.18",
+  "version": "1.1.19",
   "rules_version": "14",
   "anchor_scale_version": "2",
   "summary_schema": "1",
@@ -153,9 +153,9 @@
     },
     {
       "path": "bin/vibe-eval.js",
-      "sha256": "80e4aa4189d0eb1fdcacd46edc76d80a851d4fa2ed2d0217b5bd0cb4c2518b99",
-      "bytes": 367868
+      "sha256": "cef679fc18e7b36187cdcaa19e094a4cb138ad293c36d174be14ba816bcddb40",
+      "bytes": 368772
     }
   ],
-  "manifest_sha256": "3a53bfbc6514a25c7d786a848d4d946722c3da1850f03d7e24e9531f8e09076e"
+  "manifest_sha256": "7556f5a064cfa6da6b6f52738f09c4fa4eb4de0ca5e74bb5517da5590441495b"
 }
