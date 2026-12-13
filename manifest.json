@@ -175,11 +175,11 @@
   },
   {
    "path": "skills/vibe-eval/bin/vibe-eval.js",
-   "sha256": "66cd053c4c12010256660a15e7180e0296865f2ec0c2ba9a809da1ceb87ee792"
+   "sha256": "80e4aa4189d0eb1fdcacd46edc76d80a851d4fa2ed2d0217b5bd0cb4c2518b99"
   },
   {
    "path": "skills/vibe-eval/manifest.json",
-   "sha256": "623626d9fa80d1c38ea16ff4c5e3400c792105cd2fb886558c2985a3b5da351e"
+   "sha256": "b5a2d22ebd6cfc8903a0100f3e21a040b873206bdee4490598c0953129dcc7c2"
   }
  ]
 }
